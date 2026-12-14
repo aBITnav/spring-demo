@@ -13,19 +13,22 @@ public class StudentConfig {
     CommandLineRunner commandLineRunner(
             StudentRepository repository){
         return args -> {
-            Student a=new Student(
+            if (repository.count() > 0) {
+                return;
+            }
+            Student first = new Student(
                     "Abhinav",
-                    "9743502844",
-                    "abhinav@gmail.com",
-                    "01/09/2001"
+                    "555-0101",
+                    "abhinav@example.com",
+                    "2001-09-01"
             );
-            Student b=new Student(
+            Student second = new Student(
                     "Anurag",
-                    "9743dsf2844",
-                    "abhinasdgmail.com",
-                    "01/09/001"
+                    "555-0102",
+                    "anurag@example.com",
+                    "2001-09-02"
             );
-            repository.saveAll(List.of(a,b));
+            repository.saveAll(List.of(first, second));
         };
     }
 

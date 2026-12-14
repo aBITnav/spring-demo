@@ -1,7 +1,9 @@
 package com.demo.demo.student;
 
 
-import javax.persistence.*;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 @Table
@@ -17,8 +19,12 @@ public class Student {
             generator = "student_sequence"
     )
     private Long id;
+    @NotBlank(message = "Student name is required")
     private String name;
     private String phone;
+    @NotBlank(message = "Student email is required")
+    @Email(message = "Student email must be valid")
+    @Column(unique = true)
     private String email;
     private String dob;
 
